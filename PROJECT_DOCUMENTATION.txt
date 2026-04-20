@@ -1,0 +1,687 @@
+================================================================================
+STATISTICAL VISUALIZATION APPLICATION - TECHNICAL DOCUMENTATION
+================================================================================
+
+PROJECT OVERVIEW
+================================================================================
+This is an interactive web application designed for teaching and learning 
+statistical concepts through visual simulations and hands-on experimentation.
+Built with React and TypeScript, it provides four main educational modules:
+1. Histogram - Probability distributions through dice rolling
+2. Linear Regression (ClickLineFit) - Interactive least squares fitting
+3. Central Limit Theorem (CLT) - Visualization of sampling distributions
+4. Law of Large Numbers (LLN) - Convergence of sample means
+
+The application emphasizes interactive feedback as a pedagogical tool, allowing
+students to manipulate variables and immediately observe the consequences.
+
+
+TECHNOLOGY STACK
+================================================================================
+
+Core Technologies:
+- React 19.2.0: Modern UI library with component-based architecture
+- TypeScript: Type-safe JavaScript for catching errors during development
+- Vite: Fast build tool and development server
+- React Router DOM 7.10.1: Client-side routing for navigation
+
+Visualization:
+- Recharts 3.6.0: Declarative charting library built on D3
+  Used for bar charts, scatter plots, and line graphs
+
+Build Tools:
+- React Compiler: Optimizes React components for performance
+- ESLint: Code quality and consistency checking
+- TypeScript Compiler: Type checking and transpilation
+
+
+ARCHITECTURE
+================================================================================
+
+Project Structure:
+src/
+├── App.tsx                    # Main application component with routing
+├── main.tsx                   # Application entry point
+├── index.css                  # Global styles
+└── components/
+    ├── Histogram/             # Modularized dice probability component
+    │   ├── types.ts          # TypeScript interfaces and types
+    │   ├── utils.ts          # Statistical calculation functions
+    │   ├── StatPill.tsx      # Reusable statistic display component
+    │   ├── ChartCard.tsx     # Chart wrapper with explanations
+    │   ├── HelpPanel.tsx     # Theory and help content
+    │   └── index.tsx         # Main component logic and UI
+    │
+    ├── ClickLineFit/          # Modularized linear regression component
+    │   ├── types.ts          # Point and line segment interfaces
+    │   ├── utils.ts          # Mathematical utility functions
+    │   ├── Pill.tsx          # Statistics display component
+    │   ├── TheoryPanel.tsx   # Educational theory content
+    │   └── index.tsx         # Main component with interactivity
+    │
+    ├── CLT.tsx               # Central Limit Theorem visualization
+    ├── LLN.tsx               # Law of Large Numbers simulation
+    └── SortingAlgorithms.tsx # Sorting algorithm visualizations
+
+Design Patterns:
+- Modular Component Architecture: Each major feature is broken into separate
+  files for types, utilities, UI components, and main logic
+- Separation of Concerns: Business logic separated from presentation
+- Reusable Components: StatPill and Pill components used across modules
+- Type Safety: All data structures defined with TypeScript interfaces
+
+
+COMPONENT BREAKDOWN
+================================================================================
+
+1. HISTOGRAM MODULE
+--------------------------------------------------------------------------------
+Purpose: Teaches probability distributions through dice rolling simulations
+
+File Structure:
+- types.ts: Defines data structures
+  * Mode: 'single' | 'compare' - single distribution or comparison view
+  * Stats: mean, variance, stdDev, min, max, range
+  * HistogramBin: probability distribution buckets
+  * DistributionData: combined theoretical and simulated data
+  * SimulationResult: stores dice outcomes and statistics
+
+- utils.ts: Core statistical functions
+  * randInt(min, max): Generates random integers
+  * rollDice(count): Simulates rolling multiple dice
+  * simulateValues(numDice, numRolls): Monte Carlo simulation
+  * calcStats(values): Calculates mean, variance, std deviation
+  * buildHistogram(values, min, max): Creates frequency distribution
+  * exactDistribution(numDice): Calculates theoretical probabilities
+  * mergeForCompare(dist1, dist2): Combines distributions for comparison
+
+- StatPill.tsx: Displays individual statistics with labels
+  * Props: label (string), value (number), decimals (default 2)
+  * Renders formatted statistic in a styled pill component
+
+- ChartCard.tsx: Wrapper for bar charts with explanations
+  * Props: title, children, explanation
+  * Provides consistent styling across chart displays
+
+- HelpPanel.tsx: Educational content explaining:
+  * What probability distributions are
+  * How dice rolling demonstrates randomness
+  * Central Limit Theorem basics
+  * How to interpret the visualizations
+
+- index.tsx: Main component logic
+  * State Management:
+    - numDice: number of dice to roll (1-5)
+    - numRolls: number of simulations (100-100,000)
+    - simResult: stores simulation outcomes
+    - theoreticalDist: exact probability distribution
+    - mode: single view or comparison mode
+  
+  * Key Functions:
+    - runSimulation(): Executes Monte Carlo simulation
+    - handleModeChange(): Switches between single/compare views
+  
+  * UI Features:
+    - Sliders for dice count and roll count
+    - Simulation button
+    - Bar chart showing frequencies
+    - Statistical summary (mean, variance, std dev)
+    - Comparison mode for theoretical vs simulated distributions
+
+Educational Value:
+- Shows how sample distributions approach theoretical distributions
+- Demonstrates Law of Large Numbers (more rolls = closer to theory)
+- Illustrates Central Limit Theorem (sum of dice approaches normal)
+
+
+2. LINEAR REGRESSION (CLICKLINEFIT) MODULE
+--------------------------------------------------------------------------------
+Purpose: Interactive visualization of least squares linear regression through
+         the origin (y = mx)
+
+File Structure:
+- types.ts: Data structures
+  * Point: {x: number, y: number}
+  * LineSegment: {x1, y1, x2, y2} for drawing regression line
+  * Props: component property interface
+
+- utils.ts: Mathematical functions
+  * clamp(value, min, max): Constrains values to range
+  * calculateSlope(points): Computes m = Σ(xy) / Σ(x²)
+  * calculateLineSegment(m, domain): Creates line endpoints
+
+- Pill.tsx: Statistics display component
+  * Similar to StatPill but styled for regression context
+  * Shows Σ(x²), Σ(xy), and slope m
+
+- TheoryPanel.tsx: Educational content explaining:
+  * What linear regression is
+  * Least squares method
+  * Why regression through origin (y = mx)
+  * Mathematical formulas and derivations
+  * How to interpret results
+
+- index.tsx: Main interactive component
+  * State Management:
+    - points: Point[] - all plotted data points
+    - inputX, inputY: string - manual coordinate input fields
+    - selectedPointIndex: number | null - highlighted point
+    - showTheory: boolean - toggle theory panel
+  
+  * Key Functions:
+    - handleChartClick(e): Adds point when clicking on chart
+    - addPointManually(): Validates and adds point from input fields
+    - removePoint(index): Deletes selected point
+    - handleKeyPress(e): Adds point on Enter key press
+  
+  * Computed Values (useMemo):
+    - sumXX: Σ(x²) - sum of squared x values
+    - sumXY: Σ(xy) - sum of x·y products
+    - slope: m = sumXY / sumXX (or 0 if no points)
+    - line: LineSegment for drawing regression line
+  
+  * Interactive Features:
+    a) Point Addition:
+       - Click anywhere on the scatter plot to add points
+       - Manual input via x and y text fields
+       - "Dodaj" (Add) button or Enter key to confirm
+       - Input validation: x ∈ [0,10], y ∈ [0,10]
+    
+    b) Point Selection:
+       - Click on any point in the scatter plot
+       - Click on any point in the points list
+       - Selected point highlighted in blue with larger radius
+       - Shows visual feedback for active selection
+    
+    c) Point Removal:
+       - × button next to each point in the list
+       - Removes point and updates all statistics
+       - Real-time regression line recalculation
+    
+    d) Visual Feedback:
+       - Regression line updates immediately when points change
+       - Statistics (Σx², Σxy, m) recalculate in real-time
+       - Selected points visually distinguished
+       - Color coding: data points (purple), regression line (blue)
+  
+  * UI Layout:
+    - Interactive scatter plot (recharts ScatterChart)
+    - Manual input section with text fields
+    - Points list showing all coordinates
+    - Statistics panel with computed values
+    - Theory toggle button
+    - Instructions panel explaining all interaction methods
+
+Educational Value:
+- Hands-on exploration of least squares regression
+- Immediate visual feedback shows how points affect the line
+- Students can experiment with outliers and patterns
+- Demonstrates cause-effect in statistical modeling
+- Builds intuition for correlation and linear relationships
+
+Pedagogical Design:
+Based on principles that interactive feedback enhances learning:
+- Adding points → see how line changes → understand sensitivity
+- Removing points → observe impact → learn about influential points
+- Manual input → precise control → test specific scenarios
+- Visual highlighting → clear selection state → reduce cognitive load
+
+
+3. CENTRAL LIMIT THEOREM (CLT) MODULE
+--------------------------------------------------------------------------------
+Purpose: Visualizes how sample means approach normal distribution
+
+Current State: Single file component (not yet modularized)
+
+Functionality:
+- Simulates taking many samples from a population
+- Plots distribution of sample means
+- Shows convergence to normal distribution
+- User can adjust sample size and number of samples
+
+Future Enhancement:
+User needs to determine modifiable parameters:
+- Number of dice per sample
+- Number of rolls/samples
+- Similar interactive feedback as ClickLineFit
+
+
+4. LAW OF LARGE NUMBERS (LLN) MODULE
+--------------------------------------------------------------------------------
+Purpose: Demonstrates convergence of sample mean to population mean
+
+Current State: Single file component (not yet modularized)
+
+Functionality:
+- Runs repeated trials
+- Shows running average converging to expected value
+- Visualizes variability decreasing with sample size
+
+
+5. SORTING ALGORITHMS MODULE
+--------------------------------------------------------------------------------
+Purpose: Visualizes different sorting algorithms in action
+
+Current State: Single file component (not yet modularized)
+
+Functionality:
+- Animates sorting processes
+- Allows comparison of algorithm efficiency
+- Educational tool for algorithm complexity
+
+
+APPLICATION FLOW
+================================================================================
+
+1. Application Startup:
+   - main.tsx renders App component into DOM
+   - React Router initializes with routes
+   - Default route redirects to /histogram
+
+2. Navigation:
+   - User clicks navigation links
+   - React Router updates URL
+   - Appropriate component renders without page reload
+
+3. Component Lifecycle (Example: Histogram):
+   a) Initial Render:
+      - State initialized with default values (2 dice, 1000 rolls)
+      - Theoretical distribution calculated via exactDistribution()
+      - No simulation results yet
+   
+   b) User Interaction:
+      - User adjusts sliders (dice count, roll count)
+      - State updates trigger re-render
+      - UI reflects new settings
+   
+   c) Simulation Execution:
+      - User clicks "Pokreni simulaciju" (Run simulation)
+      - simulateValues() performs Monte Carlo simulation
+      - Results stored in state
+      - Charts update with new data
+   
+   d) Data Visualization:
+      - Recharts renders bar chart from data
+      - StatPill components display statistics
+      - Comparison mode shows theoretical vs simulated
+
+4. Component Lifecycle (Example: ClickLineFit):
+   a) Initial Render:
+      - Empty points array
+      - No regression line (slope = 0)
+      - Input fields empty
+   
+   b) Adding Points:
+      - User clicks chart OR enters coordinates
+      - Point added to points array
+      - useMemo recalculates sumXX, sumXY, slope
+      - Regression line redraws automatically
+      - Statistics update in real-time
+   
+   c) Point Selection:
+      - User clicks point (chart or list)
+      - selectedPointIndex state updates
+      - Point renders with blue color and larger radius
+      - Visual feedback confirms selection
+   
+   d) Point Removal:
+      - User clicks × button
+      - removePoint() filters out selected point
+      - All calculations update
+      - Chart re-renders without removed point
+
+
+KEY ALGORITHMS AND FORMULAS
+================================================================================
+
+1. Dice Rolling Simulation (Monte Carlo Method):
+   -----------------------------------------------
+   For each trial:
+     1. Generate random integers 1-6 for each die
+     2. Sum the dice values
+     3. Record the sum
+   
+   After all trials:
+     Calculate frequency distribution of sums
+     Compute mean, variance, standard deviation
+
+2. Theoretical Probability Distribution:
+   -------------------------------------
+   For n dice, sum can range from n to 6n
+   
+   Uses recursive approach:
+   - Base case (1 die): P(sum) = 1/6 for sum ∈ [1,6]
+   - Recursive case (n dice):
+     P(sum) = Σ P(sum - k | n-1 dice) × P(k | 1 die)
+              k=1 to 6
+   
+   Normalizes probabilities to sum to 1.0
+
+3. Statistical Calculations:
+   -------------------------
+   Mean: μ = (Σ xi) / n
+   
+   Variance: σ² = Σ(xi - μ)² / n
+   
+   Standard Deviation: σ = √(σ²)
+   
+   Range: max - min
+
+4. Linear Regression Through Origin:
+   ---------------------------------
+   Given points {(x₁,y₁), (x₂,y₂), ..., (xₙ,yₙ)}
+   
+   Find: y = mx (line through origin)
+   
+   Least Squares Solution:
+   
+   Minimize: E = Σ(yi - mxi)²
+            i=1 to n
+   
+   Taking derivative and setting to zero:
+   dE/dm = -2Σ(xi·yi - m·xi²) = 0
+   
+   Solving for m:
+   m = Σ(xi·yi) / Σ(xi²)
+   
+   Where:
+   - Σ(xi·yi) = sumXY (sum of products)
+   - Σ(xi²) = sumXX (sum of squared x values)
+
+5. Line Segment Calculation:
+   -------------------------
+   Given slope m and domain [xMin, xMax]:
+   
+   Point 1: (xMin, m × xMin)
+   Point 2: (xMax, m × xMax)
+   
+   Line segment connects these two points
+
+
+DATA FLOW
+================================================================================
+
+1. User Input → State Update → Calculation → Visualization
+   
+   Example (Histogram):
+   User moves slider → numDice state updates → exactDistribution() called →
+   theoreticalDist updates → ChartCard re-renders → new bars displayed
+
+2. Event Handling → Data Processing → UI Update
+   
+   Example (ClickLineFit):
+   User clicks chart → handleChartClick() extracts coordinates →
+   new point added to points array → useMemo recalculates slope →
+   regression line redraws → statistics pills update
+
+3. Reactive Updates (React's Reconciliation):
+   
+   When state changes:
+   a) React compares new virtual DOM with old
+   b) Identifies minimal set of changes needed
+   c) Updates only changed DOM elements
+   d) Preserves component state and focus
+
+
+STATE MANAGEMENT
+================================================================================
+
+React Hooks Used:
+
+1. useState:
+   - Stores component-level data (numDice, points, inputX, etc.)
+   - Triggers re-render when updated
+   - Persists across renders
+
+2. useMemo:
+   - Caches expensive computations
+   - Only recalculates when dependencies change
+   - Examples:
+     * theoreticalDist depends on [numDice]
+     * slope depends on [points]
+     * sumXX, sumXY depend on [points]
+
+3. useCallback (potential future use):
+   - Memoizes function references
+   - Prevents unnecessary re-renders of child components
+
+State Update Patterns:
+
+1. Direct Updates:
+   setNumDice(5)  // Simple value
+
+2. Functional Updates:
+   setPoints(prev => [...prev, newPoint])  // Based on previous state
+
+3. Object/Array Immutability:
+   // Correct (creates new array):
+   setPoints([...points, newPoint])
+   
+   // Incorrect (mutates state):
+   points.push(newPoint)  // Never do this!
+
+
+PERFORMANCE OPTIMIZATIONS
+================================================================================
+
+1. useMemo for Expensive Calculations:
+   - Theoretical distributions only calculated when numDice changes
+   - Regression calculations only run when points change
+   - Prevents redundant computation on every render
+
+2. React Compiler:
+   - Automatically optimizes component re-renders
+   - Detects pure components and memoizes them
+   - Identifies and warns about impure functions (e.g., Math.random())
+
+3. Vite Development Server:
+   - Hot Module Replacement (HMR): Updates code without full refresh
+   - Fast cold start with esbuild
+   - Optimized production builds
+
+4. Code Splitting (via React Router):
+   - Each route loaded on demand
+   - Reduces initial bundle size
+   - Faster first page load
+
+
+ERROR HANDLING AND VALIDATION
+================================================================================
+
+1. Input Validation (ClickLineFit):
+   - Bounds checking: x, y ∈ [0, 10]
+   - Empty input prevention: "Dodaj" button disabled when fields empty
+   - Number parsing: parseFloat() with validation
+
+2. Division by Zero Protection:
+   const slope = sumXX === 0 ? 0 : sumXY / sumXX;
+
+3. Type Safety (TypeScript):
+   - Compile-time type checking
+   - Interfaces ensure data structure consistency
+   - Prevents runtime type errors
+
+4. React Error Boundaries (future enhancement):
+   - Could wrap components to catch rendering errors
+   - Provide fallback UI if component crashes
+
+
+EDUCATIONAL PEDAGOGY
+================================================================================
+
+Learning Principles Applied:
+
+1. Interactive Feedback:
+   - Students manipulate variables → see immediate results
+   - Builds cause-effect understanding
+   - Example: Adding points changes regression line instantly
+
+2. Visual Learning:
+   - Charts and graphs make abstract concepts concrete
+   - Color coding helps distinguish data types
+   - Animated updates show relationships
+
+3. Exploratory Learning:
+   - No "wrong" answers - students experiment freely
+   - Can test hypotheses (e.g., "What if I add an outlier?")
+   - Self-paced discovery
+
+4. Scaffolded Complexity:
+   - Simple tasks first (click to add point)
+   - Advanced features available (manual input, precise control)
+   - Theory panels for deeper understanding
+
+5. Multiple Representations:
+   - Same concept shown multiple ways
+   - Numerical (statistics), Visual (charts), Symbolic (formulas)
+   - Reinforces learning through repetition
+
+Inspired by Flash Learning Objects:
+This application replicates interactive educational tools previously built
+in Adobe Flash, which became obsolete. The goal is to provide the same
+hands-on learning experience with modern web technology that's accessible
+on all devices without plugins.
+
+
+FUTURE ENHANCEMENTS
+================================================================================
+
+1. Complete Modularization:
+   - Break CLT, LLN, SortingAlgorithms into folder structure
+   - Create types.ts, utils.ts for each
+   - Improve maintainability and testing
+
+2. Enhanced Interactivity for CLT:
+   - Allow user to modify number of dice
+   - Adjust number of samples
+   - Control sample size
+   - Similar input/removal features as ClickLineFit
+
+3. Data Export:
+   - Download simulation results as CSV
+   - Export charts as images
+   - Share configurations with others
+
+4. Responsive Design:
+   - Optimize for mobile devices
+   - Touch-friendly controls
+   - Adaptive chart sizing
+
+5. Accessibility:
+   - Keyboard navigation
+   - Screen reader support
+   - High contrast mode
+   - ARIA labels
+
+6. Unit Testing:
+   - Test statistical calculations
+   - Verify component rendering
+   - Validate user interactions
+
+7. Additional Visualizations:
+   - Correlation coefficient
+   - Residual plots for regression
+   - Confidence intervals
+   - Hypothesis testing
+
+
+DEVELOPMENT WORKFLOW
+================================================================================
+
+1. Start Development Server:
+   npm run dev
+   - Launches Vite dev server
+   - Opens browser at localhost:5173
+   - Enables hot module replacement
+
+2. Build for Production:
+   npm run build
+   - TypeScript compilation
+   - Vite bundling and optimization
+   - Output to dist/ folder
+
+3. Preview Production Build:
+   npm run preview
+   - Serves production build locally
+   - Test before deployment
+
+4. Code Quality:
+   npm run lint
+   - Runs ESLint
+   - Checks for code issues
+   - Enforces style guidelines
+
+
+TROUBLESHOOTING
+================================================================================
+
+Common Issues:
+
+1. Math.random() Warnings:
+   - React Compiler flags randomness as "impure"
+   - Not blocking - these are overly strict checks
+   - Monte Carlo simulations inherently need randomness
+   - Warnings can be ignored or suppressed
+
+2. Module Not Found Errors:
+   - Check import paths are correct
+   - Verify folder structure matches imports
+   - Ensure index.tsx exists in component folders
+
+3. Type Errors:
+   - Check TypeScript interfaces match data structures
+   - Verify props passed to components
+   - Use type assertions carefully
+
+4. Chart Not Rendering:
+   - Ensure data format matches Recharts requirements
+   - Check domain/range settings
+   - Verify data array is not empty
+
+
+DEPLOYMENT
+================================================================================
+
+Options for Hosting:
+
+1. Static Hosting (Recommended):
+   - Netlify: Drag-and-drop dist/ folder
+   - Vercel: Connect GitHub repository
+   - GitHub Pages: Push dist/ to gh-pages branch
+   - Cloudflare Pages: Automatic builds
+
+2. Traditional Hosting:
+   - Upload dist/ folder to web server
+   - Configure server to serve index.html for all routes
+   - Enable gzip compression for faster loading
+
+3. Container Deployment:
+   - Docker image with nginx
+   - Serve static files
+   - Scalable and portable
+
+
+CONCLUSION
+================================================================================
+
+This statistical visualization application demonstrates modern web development
+best practices while serving a clear educational purpose. By combining React's
+component architecture, TypeScript's type safety, and interactive data
+visualization, it creates an engaging learning environment for statistical
+concepts.
+
+Key achievements:
+✓ Modular, maintainable code structure
+✓ Type-safe implementation
+✓ Interactive feedback for enhanced learning
+✓ Professional data visualization
+✓ Scalable architecture for future enhancements
+
+The application successfully bridges the gap left by obsolete Flash-based
+learning objects, providing students with hands-on tools to explore probability,
+regression, and statistical theory through experimentation and immediate
+visual feedback.
+
+================================================================================
+END OF DOCUMENTATION
+================================================================================
