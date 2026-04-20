@@ -1,4 +1,5 @@
 import React from "react";
+import { LightbulbIcon } from "../../icons";
 
 interface ChartCardProps {
   title: string;
@@ -30,8 +31,8 @@ export function ChartCard({ title, children, explanation }: ChartCardProps) {
             color: "#374151",
           }}
         >
-          <strong style={{ color: "#111827", fontSize: 15 }}>
-            💡 Objašnjenje:
+          <strong style={{ color: "#111827", fontSize: 15, display: 'inline-flex', gap: 8, alignItems: 'center' }}>
+            <LightbulbIcon /> Objašnjenje:
           </strong>{" "}
           <div style={{ marginTop: 6 }}>{explanation}</div>
         </div>

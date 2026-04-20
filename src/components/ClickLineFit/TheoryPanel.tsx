@@ -1,3 +1,5 @@
+import { BookIcon, LightbulbIcon } from "../../icons";
+
 export function TheoryPanel() {
   return (
     <div
@@ -9,8 +11,8 @@ export function TheoryPanel() {
         border: "2px solid #3b82f6",
       }}
     >
-      <h3 style={{ marginTop: 0, color: "#1e40af", fontSize: 18 }}>
-        📚 Teorija: Linearna Regresija
+      <h3 style={{ marginTop: 0, color: "#1e40af", fontSize: 18, display: 'flex', gap: 8, alignItems: 'center' }}>
+        <BookIcon /> <span>Teorija: Linearna Regresija</span>
       </h3>
 
       <div style={{ marginBottom: 16 }}>
@@ -141,7 +143,7 @@ export function TheoryPanel() {
           lineHeight: 1.5,
         }}
       >
-        <strong>💡 Probaj:</strong> Dodaj tačke i gledaj kako se m mijenja.
+        <strong style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><LightbulbIcon /> Probaj:</strong> Dodaj tačke i gledaj kako se m mijenja.
         Tačke bliže liniji y=mx će imati m sličan omjeru y/x. Udaljenije tačke
         utiču manje zbog minimizacije kvadrata odstojanja.
       </div>

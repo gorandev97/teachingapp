@@ -1,4 +1,14 @@
-import { Routes, Route, Link, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Routes, Route, NavLink, useLocation } from "react-router-dom";
+import {
+  MenuIcon,
+  XIcon,
+  BarChartIcon,
+  LineChartIcon,
+  TrendingDownIcon,
+  InfinityIcon,
+  ShuffleIcon,
+} from "./icons";
 import "./App.css";
 import DiceHistograms from "./components/Histogram/index";
 import ClickLineFit from "./components/ClickLineFit/index";
@@ -8,226 +18,107 @@ import SortingAlgorithms from "./components/SortingAlgorithms";
 
 function App() {
   const location = useLocation();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  // Close the sidebar automatically when navigating on small screens
+  useEffect(() => {
+    try {
+      if (window.innerWidth <= 768) {
+        setIsSidebarOpen(false);
+      } else {
+        setIsSidebarOpen(true);
+      }
+    } catch (e) {
+      // ignore during SSR or unexpected env
+    }
+  }, [location.pathname]);
+
+  const handleToggleSidebar = () => setIsSidebarOpen((s) => !s);
+
+  const handleNavClick = () => {
+    try {
+      if (window.innerWidth <= 768) setIsSidebarOpen(false);
+    } catch (e) {}
+  };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        height: "100vh",
-        width: "100vw",
-        fontFamily: "system-ui, -apple-system, sans-serif",
-        overflow: "hidden",
-        margin: 0,
-        padding: 0,
-      }}
-    >
+    <div className="app-root">
       {/* Side Panel - Fixed on Left */}
-      <div
-        style={{
-          width: 250,
-          background: "#1f2937",
-          color: "white",
-          display: "flex",
-          flexDirection: "column",
-          borderRight: "1px solid #374151",
-          flexShrink: 0,
-        }}
-      >
-        <div
-          style={{
-            padding: "20px 16px",
-            borderBottom: "1px solid #374151",
-            fontSize: 18,
-            fontWeight: 700,
-          }}
-        >
-          📊 Statistika App
+      <div className={`sidebar ${isSidebarOpen ? "open" : "closed"}`}>
+        <div className="sidebar-header">
+          <BarChartIcon size={18} />
+          <span>Statistika App</span>
         </div>
-
-        <nav style={{ flex: 1, padding: "12px 0" }}>
-          <Link
+        <nav className="sidebar-nav">
+          <NavLink
             to="/histogram"
-            style={{
-              display: "block",
-              width: "100%",
-              padding: "12px 16px",
-              background:
-                location.pathname === "/histogram" ? "#3b82f6" : "transparent",
-              color: "white",
-              border: "none",
-              textAlign: "left",
-              cursor: "pointer",
-              fontSize: 15,
-              fontWeight: location.pathname === "/histogram" ? 600 : 400,
-              transition: "all 0.2s",
-              borderLeft:
-                location.pathname === "/histogram"
-                  ? "3px solid #60a5fa"
-                  : "3px solid transparent",
-              textDecoration: "none",
-              boxSizing: "border-box",
-            }}
-            onMouseEnter={(e) => {
-              if (location.pathname !== "/histogram") {
-                e.currentTarget.style.background = "#374151";
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (location.pathname !== "/histogram") {
-                e.currentTarget.style.background = "transparent";
-              }
-            }}
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+            onClick={handleNavClick}
           >
-            📊 Histogram Kockica
-          </Link>
+            <BarChartIcon />
+            <span>Histogram Kockica</span>
+          </NavLink>
 
-          <Link
+          <NavLink
             to="/line-fit"
-            style={{
-              display: "block",
-              width: "100%",
-              padding: "12px 16px",
-              background:
-                location.pathname === "/line-fit" ? "#3b82f6" : "transparent",
-              color: "white",
-              border: "none",
-              textAlign: "left",
-              cursor: "pointer",
-              fontSize: 15,
-              fontWeight: location.pathname === "/line-fit" ? 600 : 400,
-              transition: "all 0.2s",
-              borderLeft:
-                location.pathname === "/line-fit"
-                  ? "3px solid #60a5fa"
-                  : "3px solid transparent",
-              textDecoration: "none",
-              boxSizing: "border-box",
-            }}
-            onMouseEnter={(e) => {
-              if (location.pathname !== "/line-fit") {
-                e.currentTarget.style.background = "#374151";
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (location.pathname !== "/line-fit") {
-                e.currentTarget.style.background = "transparent";
-              }
-            }}
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+            onClick={handleNavClick}
           >
-            📈 Linearna Regresija
-          </Link>
+            <LineChartIcon />
+            <span>Linearna Regresija</span>
+          </NavLink>
 
-          <Link
+          <NavLink
             to="/clt"
-            style={{
-              display: "block",
-              width: "100%",
-              padding: "12px 16px",
-              background:
-                location.pathname === "/clt" ? "#3b82f6" : "transparent",
-              color: "white",
-              border: "none",
-              textAlign: "left",
-              cursor: "pointer",
-              fontSize: 15,
-              fontWeight: location.pathname === "/clt" ? 600 : 400,
-              transition: "all 0.2s",
-              borderLeft:
-                location.pathname === "/clt"
-                  ? "3px solid #60a5fa"
-                  : "3px solid transparent",
-              textDecoration: "none",
-              boxSizing: "border-box",
-            }}
-            onMouseEnter={(e) => {
-              if (location.pathname !== "/clt") {
-                e.currentTarget.style.background = "#374151";
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (location.pathname !== "/clt") {
-                e.currentTarget.style.background = "transparent";
-              }
-            }}
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+            onClick={handleNavClick}
           >
-            📉 Centralna Granična Teorema
-          </Link>
-          <Link
-            to="/lln"
-            style={{
-              display: "block",
-              width: "100%",
-              padding: "12px 16px",
-              background:
-                location.pathname === "/lln" ? "#3b82f6" : "transparent",
-              color: "white",
-              border: "none",
-              textAlign: "left",
-              cursor: "pointer",
-              fontSize: 15,
-              fontWeight: location.pathname === "/lln" ? 600 : 400,
-              transition: "all 0.2s",
-              borderLeft:
-                location.pathname === "/lln"
-                  ? "3px solid #60a5fa"
-                  : "3px solid transparent",
-              textDecoration: "none",
-              boxSizing: "border-box",
-            }}
-            onMouseEnter={(e) => {
-              if (location.pathname !== "/lln") {
-                e.currentTarget.style.background = "#374151";
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (location.pathname !== "/lln") {
-                e.currentTarget.style.background = "transparent";
-              }
-            }}
-          >
-            ∞ Zakon velikih brojeva
-          </Link>
+            <TrendingDownIcon />
+            <span>Centralna Granična Teorema</span>
+          </NavLink>
 
-          <Link
-            to="/sorting"
-            style={{
-              display: "block",
-              width: "100%",
-              padding: "12px 16px",
-              background:
-                location.pathname === "/sorting" ? "#3b82f6" : "transparent",
-              color: "white",
-              border: "none",
-              textAlign: "left",
-              cursor: "pointer",
-              fontSize: 15,
-              fontWeight: location.pathname === "/sorting" ? 600 : 400,
-              transition: "all 0.2s",
-              borderLeft:
-                location.pathname === "/sorting"
-                  ? "3px solid #60a5fa"
-                  : "3px solid transparent",
-              textDecoration: "none",
-              boxSizing: "border-box",
-            }}
-            onMouseEnter={(e) => {
-              if (location.pathname !== "/sorting") {
-                e.currentTarget.style.background = "#374151";
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (location.pathname !== "/sorting") {
-                e.currentTarget.style.background = "transparent";
-              }
-            }}
+          <NavLink
+            to="/lln"
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+            onClick={handleNavClick}
           >
-            🔢 Algoritmi Sortiranja
-          </Link>
+            <InfinityIcon />
+            <span>Zakon velikih brojeva</span>
+          </NavLink>
+
+          <NavLink
+            to="/sorting"
+            className={({ isActive }) => `nav-link ${isActive ? "active" : ""}`}
+            onClick={handleNavClick}
+          >
+            <ShuffleIcon />
+            <span>Algoritmi Sortiranja</span>
+          </NavLink>
         </nav>
       </div>
 
+      {/* Overlay for mobile when sidebar is open */}
+      <div
+        className={`sidebar-overlay ${isSidebarOpen ? "open" : ""}`}
+        onClick={() => setIsSidebarOpen(false)}
+        aria-hidden={!isSidebarOpen}
+      />
+
       {/* Main Content */}
-      <div style={{ flex: 1, overflow: "auto", background: "#f3f4f6" }}>
+      <div
+        className="main-content"
+        style={{ flex: 1, overflow: "auto", background: "#f3f4f6" }}
+      >
+        {/* Mobile hamburger button (visible on small screens) */}
+        <button
+          className="sidebar-toggle"
+          onClick={handleToggleSidebar}
+          aria-expanded={isSidebarOpen}
+          aria-label={isSidebarOpen ? "Close navigation" : "Open navigation"}
+        >
+          <span className="sr-only">Toggle navigation</span>
+          {isSidebarOpen ? <XIcon size={18} /> : <MenuIcon size={18} />}
+        </button>
         <Routes>
           <Route path="/" element={<DiceHistograms />} />
           <Route path="/histogram" element={<DiceHistograms />} />

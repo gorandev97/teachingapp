@@ -1,3 +1,5 @@
+import { BookIcon, LightbulbIcon } from "../../icons";
+
 export function HelpPanel() {
   return (
     <div
@@ -9,8 +11,8 @@ export function HelpPanel() {
         border: "2px solid #3b82f6",
       }}
     >
-      <h3 style={{ marginTop: 0, color: "#1e40af" }}>
-        📚 Teorijska osnova i formule (SMB)
+      <h3 style={{ marginTop: 0, color: "#1e40af", display: 'flex', gap: 8, alignItems: 'center' }}>
+        <BookIcon /> <span>Teorijska osnova i formule (SMB)</span>
       </h3>
 
       {/* 1) HISTOGRAM */}
@@ -289,7 +291,7 @@ export function HelpPanel() {
           fontSize: 13,
         }}
       >
-        <strong>💡 Savjet:</strong>
+        <strong style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><LightbulbIcon /> Savjet:</strong>
         Probaj n=20 pa n=500: vidjećeš da prosjek ide prema μ, SD ide prema σ,
         |SD−σ| opada, SE opada, a 95% CI postaje uži. To je kompletna priča:
         <strong> empirija → mjere → zaključivanje</strong>.

@@ -29,13 +29,15 @@ body {
   padding: 0;
   min-width: 320px;
   min-height: 100vh;
-  overflow: hidden;
+  /* Allow scrolling on small screens; avoid hiding overflow which prevents mobile scrolling */
+  overflow: auto;
 }
 
 #root {
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  /* Let children control scrolling (main-content) */
+  overflow: auto;
 }
 
 h1 {
@@ -66,3 +68,195 @@ button:focus-visible {
 /* Removed prefers-color-scheme rules to prevent automatic color switching.
    The app uses a single (light) color palette so text color no longer flips to white
    when the user's system is in dark mode. */
+
+/* Layout helpers for responsive behavior */
+.app-root {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+.sidebar {
+  width: 250px;
+  background: #1f2937;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #374151;
+  flex-shrink: 0;
+}
+.main-content {
+  flex: 1;
+  overflow: auto;
+  background: #f3f4f6;
+}
+
+/* Sidebar internal layout */
+.sidebar-header {
+  padding: 20px 16px;
+  border-bottom: 1px solid #374151;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  color: white;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition:
+    background 160ms,
+    border-left 160ms,
+    font-weight 160ms;
+  border-left: 3px solid transparent;
+  font-size: 15px;
+}
+.nav-link:hover {
+  background: #374151;
+}
+.nav-link.active {
+  background: #3b82f6;
+  border-left: 3px solid #60a5fa;
+  font-weight: 600;
+}
+.nav-link svg {
+  flex-shrink: 0;
+}
+
+/* Responsive: sliding off-canvas sidebar for small screens */
+@media (max-width: 768px) {
+  .app-root {
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  /* Make sidebar off-canvas by default on small screens */
+  .sidebar {
+    width: 250px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-110%);
+    transition: transform 220ms ease-in-out;
+    z-index: 50;
+    border-right: none;
+    border-bottom: none;
+    will-change: transform;
+  }
+
+  /* Open state slides into view */
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  /* Closed state keeps it hidden */
+  .sidebar.closed {
+    transform: translateX(-110%);
+  }
+
+  /* Overlay shown when sidebar is open */
+  .sidebar-overlay {
+    display: none;
+  }
+  .sidebar-overlay.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.36);
+    z-index: 40;
+  }
+
+  /* Keep main content full height and allow scrolling under overlay */
+  .main-content {
+    margin-left: 0;
+    height: 100vh;
+    overflow: auto;
+  }
+
+  /* Floating hamburger button */
+  .sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 60;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: #ffffffee;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 6px 18px rgba(11, 15, 20, 0.06);
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  /* (no empty rules) */
+
+  /* Accessible visually-hidden text */
+  .sr-only {
+    border: 0 !important;
+    clip: rect(1px, 1px, 1px, 1px) !important;
+    -webkit-clip-path: inset(50%) !important;
+    clip-path: inset(50%) !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    position: absolute !important;
+    width: 1px !important;
+    white-space: nowrap !important;
+  }
+
+  h1 {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+  }
+  .card {
+    padding: 1rem;
+  }
+  .logo {
+    height: 3.5em;
+    padding: 0.75em;
+  }
+}
+
+/* Make images, charts and canvases responsive */
+img,
+svg,
+canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Hide mobile toggle on large screens; shown in the small-screen media query */
+.sidebar-toggle {
+  display: none;
+}
+
+/* Fluid typography adjustments for small screens */
+html {
+  font-size: 16px;
+}
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+}

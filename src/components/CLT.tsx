@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { BookIcon } from "../icons";
 import {
   BarChart,
   Bar,
@@ -341,8 +342,8 @@ export default function CLTMeansPage() {
           border: "2px solid #3b82f6",
         }}
       >
-        <h3 style={{ marginTop: 0, color: "#1e40af" }}>
-          📚 CLT + SE (iz gradiva)
+        <h3 style={{ marginTop: 0, color: "#1e40af", display: 'flex', gap: 8, alignItems: 'center' }}>
+          <BookIcon /> <span>CLT + SE (iz gradiva)</span>
         </h3>
 
         <p style={{ margin: 0, lineHeight: 1.75 }}>

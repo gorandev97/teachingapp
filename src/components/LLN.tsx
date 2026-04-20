@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { BookIcon } from "../icons";
 import {
   LineChart,
   Line,
@@ -267,7 +268,9 @@ export default function LLNRunningMeanPage() {
           border: "2px solid #3b82f6",
         }}
       >
-        <h3 style={{ marginTop: 0, color: "#1e40af" }}>📚 LLN (iz gradiva)</h3>
+        <h3 style={{ marginTop: 0, color: "#1e40af", display: 'flex', gap: 8, alignItems: 'center' }}>
+          <BookIcon /> <span>LLN (iz gradiva)</span>
+        </h3>
 
         <p style={{ margin: 0, lineHeight: 1.75 }}>
           Ako su <strong>X₁, X₂, …</strong> nezavisne i jednako raspodijeljene

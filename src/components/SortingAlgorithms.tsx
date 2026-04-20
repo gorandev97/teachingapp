@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { ShuffleIcon, DiceIcon, PlayIcon, PauseIcon, RefreshIcon } from "../icons";
 
 type Algorithm = "bubble" | "selection" | "insertion" | "quick" | "merge";
 
@@ -390,8 +391,9 @@ export default function SortingAlgorithms() {
         margin: "0 auto",
       }}
     >
-      <h1 style={{ fontSize: 28, marginBottom: 8, color: "#1f2937" }}>
-        🔢 Algoritmi Sortiranja
+      <h1 style={{ fontSize: 28, marginBottom: 8, color: "#1f2937", display: 'flex', gap: 10, alignItems: 'center' }}>
+        <ShuffleIcon />
+        <span>Algoritmi Sortiranja</span>
       </h1>
       <p style={{ color: "#6b7280", marginBottom: 24, fontSize: 15 }}>
         Animirana vizualizacija raznih algoritama sortiranja
@@ -487,9 +489,13 @@ export default function SortingAlgorithms() {
               fontWeight: 600,
               cursor: "pointer",
               fontSize: 14,
+              display: 'inline-flex',
+              gap: 8,
+              alignItems: 'center'
             }}
           >
-            🎲 Random
+            <DiceIcon />
+            <span>Random</span>
           </button>
 
           <button
@@ -506,7 +512,7 @@ export default function SortingAlgorithms() {
               fontSize: 14,
             }}
           >
-            ▶ Sortiraj
+            <span style={{display: 'inline-flex', gap: 8, alignItems: 'center'}}><PlayIcon /> <span>Sortiraj</span></span>
           </button>
 
           <button
@@ -521,9 +527,12 @@ export default function SortingAlgorithms() {
               fontWeight: 600,
               cursor: steps.length === 0 ? "not-allowed" : "pointer",
               fontSize: 14,
+              display: 'inline-flex',
+              gap: 8,
+              alignItems: 'center'
             }}
           >
-            {isPlaying ? "⏸ Pauza" : "▶ Play"}
+            {isPlaying ? <><PauseIcon /><span>Pauza</span></> : <><PlayIcon /><span>Play</span></>}
           </button>
 
           <button
@@ -544,7 +553,8 @@ export default function SortingAlgorithms() {
               fontSize: 14,
             }}
           >
-            🔄 Reset
+            <RefreshIcon />
+            <span>Reset</span>
           </button>
         </div>
 
