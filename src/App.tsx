@@ -103,22 +103,23 @@ function App() {
         onClick={() => setIsSidebarOpen(false)}
         aria-hidden={!isSidebarOpen}
       />
+      {/* Mobile hamburger button (visible on small screens) - moved outside main content so it's always reachable */}
+      <button
+        className="sidebar-toggle"
+        onClick={handleToggleSidebar}
+        aria-expanded={isSidebarOpen}
+        aria-label={isSidebarOpen ? "Close navigation" : "Open navigation"}
+      >
+        <span className="toggle-icon" aria-hidden>
+          {isSidebarOpen ? <XIcon size={20} /> : <MenuIcon size={20} />}
+        </span>
+      </button>
 
       {/* Main Content */}
       <div
         className="main-content"
         style={{ flex: 1, overflow: "auto", background: "#f3f4f6" }}
       >
-        {/* Mobile hamburger button (visible on small screens) */}
-        <button
-          className="sidebar-toggle"
-          onClick={handleToggleSidebar}
-          aria-expanded={isSidebarOpen}
-          aria-label={isSidebarOpen ? "Close navigation" : "Open navigation"}
-        >
-          <span className="sr-only">Toggle navigation</span>
-          {isSidebarOpen ? <XIcon size={18} /> : <MenuIcon size={18} />}
-        </button>
         <Routes>
           <Route path="/" element={<DiceHistograms />} />
           <Route path="/histogram" element={<DiceHistograms />} />

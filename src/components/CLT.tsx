@@ -158,6 +158,7 @@ export default function CLTMeansPage() {
 
   return (
     <div
+      className="page clt-page"
       style={{ padding: 18, fontFamily: "system-ui, Segoe UI, Roboto, Arial" }}
     >
       <h2 style={{ margin: 0 }}>
@@ -282,7 +283,7 @@ export default function CLTMeansPage() {
           Histogram srednjih vrijednosti (x̄) — CLT
         </div>
 
-        <div style={{ height: 360 }}>
+        <div className="clt-chart" style={{ height: 360 }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={clt.hist} margin={{ left: 8, right: 8 }}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -342,7 +343,15 @@ export default function CLTMeansPage() {
           border: "2px solid #3b82f6",
         }}
       >
-        <h3 style={{ marginTop: 0, color: "#1e40af", display: 'flex', gap: 8, alignItems: 'center' }}>
+        <h3
+          style={{
+            marginTop: 0,
+            color: "#1e40af",
+            display: "flex",
+            gap: 8,
+            alignItems: "center",
+          }}
+        >
           <BookIcon /> <span>CLT + SE (iz gradiva)</span>
         </h3>
 

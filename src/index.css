@@ -209,6 +209,29 @@ button:focus-visible {
     cursor: pointer;
   }
 
+  .sidebar-toggle .toggle-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #0f172a; /* dark icon color */
+    width: 20px; /* ensure the container has explicit non-zero width */
+    height: 20px;
+    flex: 0 0 20px;
+  }
+  .sidebar-toggle .toggle-icon svg {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    color: inherit;
+    stroke: #0f172a !important; /* force dark stroke so icon is visible */
+    fill: none !important;
+    stroke-width: 2 !important;
+  }
+  .sidebar-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(11, 15, 20, 0.12);
+  }
+
   /* (no empty rules) */
 
   /* Accessible visually-hidden text */
@@ -238,6 +261,95 @@ button:focus-visible {
   }
 }
 
+/* Responsive page adjustments for small screens */
+@media (max-width: 768px) {
+  .page {
+    padding: 12px !important;
+  }
+
+  .page h1,
+  .page h2 {
+    font-size: clamp(1.2rem, 4vw, 1.6rem) !important;
+  }
+
+  /* Sorting visualization: reduce height on small screens */
+  .sorting-visualization {
+    min-height: 220px !important;
+    padding: 12px !important;
+  }
+
+  /* Bars container inside sorting visualization */
+  .sorting-visualization .bars-container {
+    height: 220px !important;
+  }
+
+  .lln-chart,
+  .clt-chart {
+    height: auto !important;
+    max-height: 320px !important;
+  }
+
+  /* ClickLineFit (linear regression) responsive tweaks */
+  .clicklinefit-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    flex-direction: row;
+  }
+  .clicklinefit-chart {
+    width: 100%;
+    max-width: 720px;
+  }
+  /* Stack chart and theory panel vertically on small screens */
+  @media (max-width: 480px) {
+    .clicklinefit-row {
+      flex-direction: column;
+    }
+    .clicklinefit-chart {
+      max-width: 100%;
+      /* keep chart from becoming too short */
+      min-height: 200px;
+    }
+    .clicklinefit-chart svg {
+      /* allow SVG to scale while keeping aspect ratio */
+      width: 100% !important;
+      height: auto !important;
+      max-height: 420px;
+    }
+  }
+
+  /* Make pill groups wrap nicely */
+  .page .Pill,
+  .page .pill,
+  .page .pills {
+    flex-wrap: wrap !important;
+  }
+
+  /* Ensure charts and svgs are not too tall on mobile.
+     IMPORTANT: do not force `.recharts-responsive-container` to `height: auto` because
+     Recharts' ResponsiveContainer requires a fixed height from its parent (or 100%).
+     For mobile we cap the maximum height and allow the responsive container to
+     take 100% of its parent's height so charts render correctly. */
+  .page svg,
+  .page .recharts-wrapper {
+    max-height: 320px;
+  }
+
+  /* Let the responsive container fill its parent height; provide sensible min/max
+     on small screens so charts remain visible but not gigantic. */
+  .page .recharts-responsive-container {
+    max-height: 320px;
+    min-height: 160px;
+    height: 100% !important;
+  }
+
+  /* Buttons shrink and wrap */
+  .page button {
+    padding: 8px 12px !important;
+    font-size: 0.9rem !important;
+  }
+}
+
 /* Make images, charts and canvases responsive */
 img,
 svg,
@@ -247,8 +359,10 @@ canvas {
 }
 
 /* Hide mobile toggle on large screens; shown in the small-screen media query */
-.sidebar-toggle {
-  display: none;
+@media (min-width: 769px) {
+  .sidebar-toggle {
+    display: none;
+  }
 }
 
 /* Fluid typography adjustments for small screens */

@@ -48,9 +48,37 @@ export default function ClickLineFit({
     const svg = svgRef.current;
     if (!svg) return;
 
-    const rect = svg.getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
+    // Convert mouse event client coordinates to SVG coordinate system.
+    // When the SVG is responsive (viewBox + width:100%), clientX/clientY no
+    // longer match the SVG's internal coordinate units. Use SVGPoint and
+    // getScreenCTM() to map to the SVG coordinate space. Fallback to the old
+    // getBoundingClientRect() method if APIs are unavailable.
+    let svgX: number | null = null;
+    let svgY: number | null = null;
+    try {
+      // createSVGPoint is supported in modern browsers
+      const pt = svg.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const screenCTM = svg.getScreenCTM();
+      if (screenCTM) {
+        const inv = screenCTM.inverse();
+        const svgP = pt.matrixTransform(inv);
+        svgX = svgP.x;
+        svgY = svgP.y;
+      }
+    } catch (err) {
+      // ignore and fallback below
+    }
+
+    if (svgX === null || svgY === null) {
+      const rect = svg.getBoundingClientRect();
+      svgX = e.clientX - rect.left;
+      svgY = e.clientY - rect.top;
+    }
+
+    const px = svgX;
+    const py = svgY;
 
     if (px < pad || px > pad + plotW || py < pad || py > pad + plotH) return;
 
@@ -275,12 +303,12 @@ export default function ClickLineFit({
         />
       </div>
 
-      <div style={{ display: "flex", gap: 20, alignItems: "flex-start" }}>
-        <div style={{ flexShrink: 0 }}>
+      <div className="clicklinefit-row" style={{ display: "flex", gap: 20, alignItems: "flex-start" }}>
+        <div className="clicklinefit-chart" style={{ flexShrink: 0, maxWidth: width, width: "100%" }}>
           <svg
             ref={svgRef}
-            width={width}
-            height={height}
+            viewBox={`0 0 ${width} ${height}`}
+            preserveAspectRatio="xMinYMin meet"
             onClick={onClick}
             style={{
               border: "1px solid #e5e7eb",
@@ -288,6 +316,9 @@ export default function ClickLineFit({
               background: "white",
               cursor: "crosshair",
               userSelect: "none",
+              width: "100%",
+              height: "auto",
+              display: "block",
             }}
           >
             {gridLinesX.map((x, idx) => (

@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef } from "react";
-import { ShuffleIcon, DiceIcon, PlayIcon, PauseIcon, RefreshIcon } from "../icons";
+import {
+  ShuffleIcon,
+  DiceIcon,
+  PlayIcon,
+  PauseIcon,
+  RefreshIcon,
+} from "../icons";
 
 type Algorithm = "bubble" | "selection" | "insertion" | "quick" | "merge";
 
@@ -384,6 +390,7 @@ export default function SortingAlgorithms() {
 
   return (
     <div
+      className="page sorting-page"
       style={{
         padding: 24,
         fontFamily: "system-ui, -apple-system, sans-serif",
@@ -391,7 +398,16 @@ export default function SortingAlgorithms() {
         margin: "0 auto",
       }}
     >
-      <h1 style={{ fontSize: 28, marginBottom: 8, color: "#1f2937", display: 'flex', gap: 10, alignItems: 'center' }}>
+      <h1
+        style={{
+          fontSize: 28,
+          marginBottom: 8,
+          color: "#1f2937",
+          display: "flex",
+          gap: 10,
+          alignItems: "center",
+        }}
+      >
         <ShuffleIcon />
         <span>Algoritmi Sortiranja</span>
       </h1>
@@ -489,9 +505,9 @@ export default function SortingAlgorithms() {
               fontWeight: 600,
               cursor: "pointer",
               fontSize: 14,
-              display: 'inline-flex',
+              display: "inline-flex",
               gap: 8,
-              alignItems: 'center'
+              alignItems: "center",
             }}
           >
             <DiceIcon />
@@ -512,7 +528,11 @@ export default function SortingAlgorithms() {
               fontSize: 14,
             }}
           >
-            <span style={{display: 'inline-flex', gap: 8, alignItems: 'center'}}><PlayIcon /> <span>Sortiraj</span></span>
+            <span
+              style={{ display: "inline-flex", gap: 8, alignItems: "center" }}
+            >
+              <PlayIcon /> <span>Sortiraj</span>
+            </span>
           </button>
 
           <button
@@ -527,12 +547,22 @@ export default function SortingAlgorithms() {
               fontWeight: 600,
               cursor: steps.length === 0 ? "not-allowed" : "pointer",
               fontSize: 14,
-              display: 'inline-flex',
+              display: "inline-flex",
               gap: 8,
-              alignItems: 'center'
+              alignItems: "center",
             }}
           >
-            {isPlaying ? <><PauseIcon /><span>Pauza</span></> : <><PlayIcon /><span>Play</span></>}
+            {isPlaying ? (
+              <>
+                <PauseIcon />
+                <span>Pauza</span>
+              </>
+            ) : (
+              <>
+                <PlayIcon />
+                <span>Play</span>
+              </>
+            )}
           </button>
 
           <button
@@ -638,6 +668,7 @@ export default function SortingAlgorithms() {
 
       {/* Visualization */}
       <div
+        className="sorting-visualization"
         style={{
           background: "white",
           padding: 20,
@@ -649,6 +680,7 @@ export default function SortingAlgorithms() {
         {currentArray.length > 0 ? (
           <>
             <div
+              className="bars-container"
               style={{
                 display: "flex",
                 alignItems: "flex-end",

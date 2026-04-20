@@ -127,15 +127,16 @@ export default function ClickLineFit({
   const ticks = 10; // samo za mrežu (možeš mijenjati)
   const gridLinesX = Array.from(
     { length: ticks + 1 },
-    (_, i) => xMin + (i / ticks) * (xMax - xMin)
+    (_, i) => xMin + (i / ticks) * (xMax - xMin),
   );
   const gridLinesY = Array.from(
     { length: ticks + 1 },
-    (_, i) => yMin + (i / ticks) * (yMax - yMin)
+    (_, i) => yMin + (i / ticks) * (yMax - yMin),
   );
 
   return (
     <div
+      className="page clicklinefit-page"
       style={{ padding: 18, fontFamily: "system-ui, Segoe UI, Roboto, Arial" }}
     >
       <h2 style={{ margin: 0 }}>
@@ -304,7 +305,16 @@ export default function ClickLineFit({
             border: "2px solid #3b82f6",
           }}
         >
-          <h3 style={{ marginTop: 0, color: "#1e40af", fontSize: 18, display: 'flex', gap: 8, alignItems: 'center' }}>
+          <h3
+            style={{
+              marginTop: 0,
+              color: "#1e40af",
+              fontSize: 18,
+              display: "flex",
+              gap: 8,
+              alignItems: "center",
+            }}
+          >
             <BookIcon /> <span>Teorija: Linearna Regresija</span>
           </h3>
 
@@ -436,9 +446,14 @@ export default function ClickLineFit({
               lineHeight: 1.5,
             }}
           >
-            <strong style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}><LightbulbIcon /> Probaj:</strong> Dodaj tačke i gledaj kako se m mijenja.
-            Tačke bliže liniji y=mx će imati m sličan omjeru y/x. Udaljenije
-            tačke utiču manje zbog minimizacije kvadrata odstojanja.
+            <strong
+              style={{ display: "inline-flex", gap: 8, alignItems: "center" }}
+            >
+              <LightbulbIcon /> Probaj:
+            </strong>{" "}
+            Dodaj tačke i gledaj kako se m mijenja. Tačke bliže liniji y=mx će
+            imati m sličan omjeru y/x. Udaljenije tačke utiču manje zbog
+            minimizacije kvadrata odstojanja.
           </div>
         </div>
       </div>

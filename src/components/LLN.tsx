@@ -95,6 +95,7 @@ export default function LLNRunningMeanPage() {
 
   return (
     <div
+      className="page lln-page"
       style={{ padding: 18, fontFamily: "system-ui, Segoe UI, Roboto, Arial" }}
     >
       <h2 style={{ margin: 0 }}>
@@ -187,7 +188,7 @@ export default function LLNRunningMeanPage() {
           Running mean (x̄) kroz vrijeme + teorijska linija μ
         </div>
 
-        <div style={{ height: 380 }}>
+        <div className="lln-chart" style={{ height: 380 }}>
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data.points} margin={{ left: 8, right: 8 }}>
               <CartesianGrid strokeDasharray="3 3" />
@@ -268,7 +269,15 @@ export default function LLNRunningMeanPage() {
           border: "2px solid #3b82f6",
         }}
       >
-        <h3 style={{ marginTop: 0, color: "#1e40af", display: 'flex', gap: 8, alignItems: 'center' }}>
+        <h3
+          style={{
+            marginTop: 0,
+            color: "#1e40af",
+            display: "flex",
+            gap: 8,
+            alignItems: "center",
+          }}
+        >
           <BookIcon /> <span>LLN (iz gradiva)</span>
         </h3>
 
